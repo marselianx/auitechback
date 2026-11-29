@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e6b3a">
+  <title>AUI TechBack - Inclusive multilingual study coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tifinagh&display=swap">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/styles.css?v=20261129a">
+</head>
+<body class="gated">
+  <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="intro" class="intro" aria-hidden="true" hidden><img id="introGif" class="introgif" alt=""></div>
+
+  <div id="gate" class="gate checking" role="region" aria-labelledby="gateTitle">
+    <label class="gatelang"><span class="visually-hidden" id="lblGateLang"></span><select id="gateLang"></select></label>
+    <div class="gatecard">
+      <div class="gatebrand"><img src="img/logo.png" alt="" class="gatelogo"><div class="gatename"><span id="gateA">AUI</span> <span id="gateB">TechBack</span></div></div>
+      <h1 id="gateTitle"></h1>
+      <p id="gateSub" class="gatesub"></p>
+      <div class="gatetabs" role="tablist">
+        <button type="button" role="tab" id="gTabIn" aria-selected="true"></button>
+        <button type="button" role="tab" id="gTabUp" aria-selected="false"></button>
+      </div>
+      <form id="gateForm" novalidate>
+        <label class="lbl" for="gateEmail" id="lblGEmail"></label>
+        <input type="email" id="gateEmail" autocomplete="email" spellcheck="false" inputmode="email">
+        <label class="lbl" for="gatePass" id="lblGPass"></label>
+        <div class="passrow"><input type="password" id="gatePass" autocomplete="current-password"><button type="button" id="gateEye" class="eye" aria-pressed="false"></button></div>
+        <fieldset id="gateType" class="gtype" hidden>
+          <legend id="lblGType"></legend>
+          <label class="typeopt"><input type="radio" name="gtype" value="student" checked><span><b id="tStudent"></b><small id="tStudentH"></small></span></label>
+          <label class="typeopt"><input type="radio" name="gtype" value="other"><span><b id="tOther"></b><small id="tOtherH"></small></span></label>
+        </fieldset>
+        <p id="gateErr" class="gateerr" role="alert"></p>
+        <button type="submit" class="btn primary gatego" id="gateGo"><span class="tx"></span><i class="gspin" aria-hidden="true"></i></button>
+        <button type="button" class="linkbtn" id="gateForgot"></button>
+      </form>
+      <p class="gatenote" id="gateNote"></p>
+      <div class="gatecheck" aria-live="polite"><i class="gspin dark" aria-hidden="true"></i><span id="gateCheck"></span></div>
+    </div>
+  </div>
+
+  <header class="top">
+    <div class="brandrow">
+      <img id="logo" src="img/logo.png" alt="TechBack logo" onerror="this.remove()">
+      <div class="brand">
+        <h1><span id="brandA">AUI</span> <span id="brandB">TechBack</span></h1>
+        <p id="tagline"></p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="field"><span id="lblLang" class="visually-hidden"></span>
+        <select id="lang" aria-labelledby="lblLang"></select>
+      </label>
+      <button class="ghost iconbtn" id="btnAcct" aria-haspopup="dialog" hidden><span aria-hidden="true">👤</span><span class="tx" id="lblAcctBtn"></span></button>
+      <button class="ghost iconbtn" id="btnSettings" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8.4 4.5c.05-.33.1-.66.1-1s-.05-.67-.1-1l2-1.6-2-3.4-2.4 1a8 8 0 0 0-1.7-1L16 3.4h-4l-.3 2.6a8 8 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6c-.05.33-.1.66-.1 1s.05.67.1 1l-2 1.6 2 3.4 2.4-1c.5.4 1.1.75 1.7 1l.3 2.6h4l.3-2.6c.6-.25 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="tx" id="lblSettingsBtn"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="modes" role="group" aria-labelledby="lblModes">
+      <span id="lblModes" class="visually-hidden"></span>
+      <button type="button" class="modebtn" id="modeStudy" aria-pressed="true"><span class="tx"></span></button>
+      <button type="button" class="modebtn" id="modeUnderstand" aria-pressed="false"><span class="tx"></span></button>
+    </div>
+        <div class="comfort" role="group" aria-label="Comfort settings">
+      <label class="chipToggle"><input type="checkbox" id="blind"><span id="lblBlind"></span></label>
+      <label class="chipToggle"><input type="checkbox" id="dys"><span id="lblDys"></span></label>
+      <label class="chipToggle"><input type="checkbox" id="easy"><span id="lblEasy"></span></label>
+      <label class="chipToggle"><input type="checkbox" id="bridge"><span id="lblBridge"></span></label>
+      <label class="chipToggle"><input type="checkbox" id="safe"><span id="lblSafe"></span></label>
+      <label class="chipToggle"><input type="checkbox" id="auto"><span id="lblAuto"></span></label>
+      <span class="fs" role="group"><span class="visually-hidden" id="lblFs"></span>
+        <button class="ghost sm" id="fsDown" aria-label="A-">A−</button><button class="ghost sm" id="fsUp" aria-label="A+">A+</button></span>
+    </div>
+
+    <ol class="stepper" id="stepper" data-step="1" aria-hidden="true">
+      <li><b>1</b><span id="stp1"></span></li><li><b>2</b><span id="stp2"></span></li><li><b>3</b><span id="stp3"></span></li>
+    </ol>
+
+    <div id="sr" class="visually-hidden" role="status" aria-live="assertive"></div>
+    <p id="keysHelp" class="keyshelp" hidden></p>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section id="capture" class="card enter">
+      <h2 id="hCapture"></h2>
+      <div class="drop" id="drop">
+        <div class="dropicons" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7V3Z M14 3v5h5 M10 13h6 M10 17h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </div>
+        <p id="photoHint"></p>
+        <div class="row center">
+          <label class="btn primary" for="photo" id="lblPhotoBtn"><span class="tx" id="lblPhoto"></span></label>
+          <input type="file" id="photo" accept="image/*" capture="environment" class="visually-hidden">
+          <label class="btn primary" for="docFile" id="lblDocBtn"><span class="tx" id="lblDoc"></span></label>
+          <input type="file" id="docFile" accept=".pdf,.docx,.pptx,.txt,.md,.csv,application/pdf" class="visually-hidden">
+          <button class="btn studyOnly" id="btnDemo"><span class="tx"></span></button>
+        </div>
+        <p id="uPrivacy" class="warnbox undOnly" hidden></p>
+        <img id="preview" alt="" hidden>
+        <p id="docChip" class="chip" hidden></p>
+      </div>
+      <div class="qslider studyOnly">
+        <label for="qn" class="lbl"><span id="lblQn"></span>: <output id="qnOut" class="bubble">10</output></label>
+        <input type="range" id="qn" min="3" max="40" step="1" value="10" aria-describedby="qnOut">
+        <div class="ticks" aria-hidden="true"><span id="qnMin">3</span><span id="qnMax">40</span></div>
+      </div>
+      <div class="row center studyOnly" id="rowStart">
+        <button class="btn primary big shine" id="btnStart" disabled><span class="tx"></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="row center undOnly" hidden>
+        <button class="btn primary big shine" id="btnExplain" disabled><span class="tx"></span></button>
+        <button class="btn" id="btnSample"><span class="tx"></span></button>
+      </div>
+    </section>
+
+        <section id="lesson" class="card" hidden>
+      <p class="pillnum" id="lessonLead"></p>
+      <h2 id="lessonTitle"></h2>
+      <p id="lessonText" class="lessontext"></p>
+      <h3 id="lessonPointsTitle" class="lessonh"></h3>
+      <ul id="lessonPoints" class="lessonpoints"></ul>
+      <h3 id="lessonTermsTitle" class="lessonh" hidden></h3>
+      <dl id="lessonTerms" class="uterms lessonterms" hidden></dl>
+      <div class="row">
+        <button class="btn" id="btnListenL"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx"></span></button>
+        <button class="btn primary big" id="btnStartQuiz"><span class="tx"></span></button>
+      </div>
+    </section>
+
+        <section id="quiz" class="card" hidden>
+      <div class="meta"><span id="qCount" class="pillnum"></span><span id="courseTitle"></span></div>
+      <progress id="prog" max="10" value="0"></progress>
+      <span id="retryTag" class="retrytag" hidden></span>
+      <h2 id="qText" class="question"></h2>
+      <div class="row">
+        <button class="btn" id="btnListenQ"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z M16 8.5a5 5 0 0 1 0 7 M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tx"></span></button>
+      </div>
+      <label for="answer" id="lblAnswer" class="lbl"></label>
+      <textarea id="answer" rows="5"></textarea>
+      <p id="wordCount" class="hint wc"></p>
+      <div id="tkb" class="tkb" hidden aria-label="Tamazight keyboard"><div class="keys" id="tkKeys"></div>
+        <div class="row"><button type="button" class="btn sm" id="tkConvert"></button></div></div>
+      <p id="micHint" class="hint" hidden></p>
+      <div class="row">
+        <button class="btn" id="btnMic"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="tx"></span></button>
+        <button class="btn primary big" id="btnSubmit"><span class="tx"></span></button>
+        <span class="spinner" id="spin" hidden aria-hidden="true"></span>
+      </div>
+
+      <div id="feedback" class="feedback" hidden aria-live="polite">
+        <div class="scorebox">
+          <div class="ring" id="fbRing" style="--p:0">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="19"/><circle class="val" cx="22" cy="22" r="19" pathLength="100"/></svg>
+            <div class="num"><strong id="fbScore">0</strong><small>/10</small></div>
+          </div>
+          <div class="fbbody">
+            <div class="react" id="fbEmoji" aria-hidden="true"></div>
+            <div class="scorelbl"><span id="fbScoreLbl"></span></div>
+            <p id="fbText"></p>
+          </div>
+        </div>
+        <p id="fbKey" class="key" hidden></p>
+        <p id="fbGap" class="gapnote" hidden><strong id="fbGapLbl"></strong> <span id="fbGapText"></span></p>
+        <div id="fbSimple" class="simplebox" hidden>
+          <h4 id="fbSimpleLbl"></h4>
+          <p id="fbSimpleText"></p>
+          <div class="row"><button class="btn sm" id="btnListenS"><span class="tx"></span></button><button class="btn sm" id="btnMoreSimple"><span class="tx"></span></button></div>
+        </div>
+        <p id="fbDelta" class="delta" hidden></p>
+        <div id="fbEnglish" class="englishbox" hidden>
+          <h4 id="fbEnglishLbl"></h4>
+          <p id="fbEnglishText"></p>
+          <p class="modelsent" dir="ltr"><strong id="fbModelLbl"></strong> <span id="fbModelText"></span></p>
+          <div class="row"><button class="btn sm" id="btnListenE"><span class="tx"></span></button></div>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnListenF"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tx"></span></button>
+          <button class="btn" id="btnEnglish" hidden><span class="tx"></span></button>
+          <button class="btn primary" id="btnRetry" hidden><span class="tx"></span></button>
+          <button class="btn" id="btnNext"><span class="tx"></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+        <section id="understand" class="card" hidden>
+      <h2 id="uTitle"></h2>
+      <div id="uBody" class="ubody" aria-live="polite"></div>
+      <div class="row">
+        <button class="btn" id="btnListenU"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx"></span></button>
+        <button class="btn primary" id="btnUAgain"><span class="tx"></span></button>
+        <button class="btn" id="btnUPrint"><span class="tx"></span></button>
+      </div>
+    </section>
+
+        <section id="results" class="card" hidden>
+      <h2 id="hResults"></h2>
+      <div class="totalbox">
+        <div class="ring big" id="totRing" style="--p:0">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="trk" cx="22" cy="22" r="19"/><circle class="val" cx="22" cy="22" r="19" pathLength="100"/></svg>
+          <div class="num"><span id="totalScore"></span></div>
+        </div>
+        <div class="react big" id="totEmoji" aria-hidden="true"></div>
+      </div>
+      <figure id="cedar" class="cedar"><svg id="cedarSvg" viewBox="0 0 120 130" role="img" aria-labelledby="cedarCap"></svg><figcaption id="cedarCap"></figcaption></figure>
+      <ol id="resultList" class="resultlist"></ol>
+      <div class="row"><button class="btn primary" id="btnRestart"><span class="tx"></span></button><button class="btn" id="btnTutor"><span class="tx"></span></button><button class="btn" id="btnPrint"><span class="tx"></span></button></div>
+    </section>
+
+        <section id="tutor" class="card" hidden>
+      <h2 id="tutorTitle"></h2>
+      <p id="tutorHint" class="hint"></p>
+      <article id="tutorSheet" class="tutorsheet" dir="ltr" lang="en"></article>
+      <div class="row">
+        <button class="btn primary" id="btnTCopy"><span class="tx"></span></button>
+        <button class="btn" id="btnTDownload"><span class="tx"></span></button>
+        <button class="btn" id="btnTPrint"><span class="tx"></span></button>
+        <button class="btn primary" id="btnTCle"><span class="tx"></span></button>
+        <button class="btn" id="btnTShare" hidden><span class="tx"></span></button>
+        <button class="btn" id="btnTAI" hidden><span class="tx"></span></button>
+        <button class="btn" id="btnTBack"><span class="tx"></span></button>
+      </div>
+    </section>
+
+  </main>
+
+  <dialog id="acctDlg">
+    <div id="acctBox">
+      <h2 id="acctTitle"></h2>
+      <p class="hint" id="acctHint"></p>
+      <div id="acctOut">
+        <label class="lbl" for="acctEmail" id="lblAcctEmail"></label>
+        <input type="email" id="acctEmail" autocomplete="email" spellcheck="false">
+        <label class="lbl" for="acctPass" id="lblAcctPass"></label>
+        <input type="password" id="acctPass" autocomplete="current-password" minlength="6">
+        <div class="row"><button type="button" class="btn primary" id="acctIn"></button><button type="button" class="btn" id="acctUp"></button><button type="button" class="btn" id="acctForgot"></button></div>
+      </div>
+      <div id="acctIn2" hidden>
+        <p id="acctAs"></p>
+        <p id="acctTypeNow" class="hint"></p>
+        <h3 id="acctHistTitle"></h3>
+        <ul id="acctHist" class="hist"></ul>
+        <div class="row"><button type="button" class="btn" id="acctOutBtn"></button></div>
+      </div>
+      <p class="hint" id="acctMsg" role="status"></p>
+      <div class="row"><button type="button" class="btn" id="acctClose"></button></div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg">
+    <form method="dialog" id="dlgForm">
+      <h2 id="dlgTitle"></h2>
+      <label class="lbl" for="provIn" id="lblProv"></label>
+      <select id="provIn"></select>
+      <label class="lbl" for="keyIn" id="lblKey"></label>
+      <input type="password" id="keyIn" autocomplete="off" spellcheck="false">
+      <label class="lbl" for="modelIn" id="lblModel"></label>
+      <input type="text" id="modelIn" autocomplete="off" spellcheck="false">
+      <label class="lbl" for="baseIn">Base URL</label>
+      <input type="text" id="baseIn" autocomplete="off" spellcheck="false" placeholder="https://…/v1">
+      <label class="lbl" for="hfIn" id="lblHf"></label>
+      <input type="password" id="hfIn" autocomplete="off" spellcheck="false">
+      <hr>
+      <label class="lbl" for="sttMode">Dictation (microphone → text)</label>
+      <select id="sttMode"><option value="auto">Auto: browser, then AI</option><option value="browser">Browser only</option><option value="ai">AI transcription (Darija, Firefox, flaky browsers)</option></select>
+      <label class="lbl" for="sttModel">Dictation model (blank = default for your AI provider)</label>
+      <input type="text" id="sttModel" autocomplete="off" spellcheck="false" placeholder="e.g. openai/whisper-large-v3">
+      <hr>
+      <label class="lbl" for="ttsEngine" id="lblTts"></label>
+      <select id="ttsEngine"><option value="browser" id="optBrowser"></option><option value="external" id="optExternal"></option></select>
+      <div id="ttsExt">
+        <label class="lbl" for="ttsPreset">Voice service</label><select id="ttsPreset"></select>
+        <label class="lbl" for="ttsBase">Voice base URL</label><input type="text" id="ttsBase" autocomplete="off" spellcheck="false">
+        <label class="lbl" for="ttsKey">Voice API key (blank = reuse the chat key of the same service)</label><input type="password" id="ttsKey" autocomplete="off" spellcheck="false">
+        <label class="lbl" for="ttsModel">Voice model</label><input type="text" id="ttsModel" list="ttsModels" autocomplete="off" spellcheck="false">
+        <datalist id="ttsModels"></datalist>
+        <label class="lbl" for="ttsVoice">Voice (blank = auto)</label><input type="text" id="ttsVoice" list="ttsVoices" autocomplete="off" spellcheck="false">
+        <datalist id="ttsVoices"></datalist>
+        <div class="row"><button type="button" class="btn" id="ttsLoad">Load models &amp; voices</button><button type="button" class="btn" id="ttsTest">Test voice</button></div>
+        <p class="hint" id="ttsMsg" role="status"></p>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="dlgSave" value="save"></button>
+        <button class="btn" id="dlgClose" value="close"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/config.js?v=20261129a"></script>
+  <script src="js/gapi.js?v=20261129a"></script>
+  <script src="js/cloud-config.js?v=20261129a"></script>
+  <script src="js/core.js?v=20261129a"></script>
+  <script src="js/docs.js?v=20261129a"></script>
+  <script src="js/i18n.js?v=20261129a"></script>
+  <script src="js/cache.js?v=20261129a"></script>
+  <script src="js/gemini.js?v=20261129a"></script>
+  <script src="js/voice.js?v=20261129a"></script>
+  <script src="js/understand.js?v=20261129a"></script>
+  <script src="js/capture.js?v=20261129a"></script>
+  <script src="js/ui.js?v=20261129a"></script>
+  <script src="js/cloud.js?v=20261129a"></script>
+  <script src="js/app.js?v=20261129a"></script>
+</body>
+</html>
